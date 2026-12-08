@@ -1,0 +1,78 @@
+/* ===== mushaf.css (reconstructed) =====
+   Layout for the mushaf viewer. Page geometry 460x690, 15 lines per page,
+   line breaks come from data/pages.json, glyphs from the QCF page fonts. */
+@font-face{
+  font-family:"MkAmiri";
+  src:url("../fonts/amiri-quran.woff2") format("woff2");
+  font-display:swap;
+}
+@font-face{
+  font-family:"QPC1BSML";
+  src:url("fonts/qcf-bsml.ttf") format("truetype");
+  font-display:block;
+}
+.mk-root{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;
+  background:radial-gradient(120% 90% at 50% 0%,#1d3b33 0%,#12261f 55%,#0b1713 100%);}
+.mk-viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;perspective:2400px;perspective-origin:50% 50%;touch-action:none}
+.mk-book{position:absolute;left:50%;top:50%;transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform}
+.mk-shift{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s ease}
+.mk-stage{position:absolute;top:0;left:50%;transform:translateX(-50%);transform-style:preserve-3d}
+.mk-leaf{position:absolute;top:0;left:50%;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.mk-single .mk-leaf{left:0;transform-origin:50% 50%}
+.mk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:3px 10px 10px 3px;
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.mk-bk{transform:rotateY(180deg);border-radius:10px 3px 3px 10px}
+.mk-shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to left,rgba(0,0,0,.35),rgba(0,0,0,0) 55%)}
+.mk-board{position:absolute;top:-8px;height:calc(100% + 16px);width:50%;border-radius:8px;
+  background:linear-gradient(160deg,#20463a,#173a30);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.mk-board-l{left:0;border-radius:10px 2px 2px 10px}
+.mk-board-r{right:0;border-radius:2px 10px 10px 2px}
+.mk-edge{position:absolute;top:0;height:100%;background:linear-gradient(to right,#e9e0c8,#cbbfa0);opacity:.9}
+.mk-edge-l{left:0;transform:translateX(-100%)}
+.mk-edge-r{right:0;transform:translateX(100%)}
+
+/* ---- a paper page ---- */
+.mk-page{position:relative;width:460px;height:690px;box-sizing:border-box;overflow:hidden;
+  background:linear-gradient(#fdfaf0,#f7f0dd);color:#1c1a14;
+  border:1px solid #e2d7ba;box-shadow:inset 0 0 40px rgba(190,168,116,.25)}
+.mk-page::after{content:"";position:absolute;inset:14px;border:1.5px solid #d9c79a;border-radius:6px;pointer-events:none;opacity:.55}
+.mk-lines{position:absolute;left:26px;right:26px;top:56px;bottom:52px;display:flex;flex-direction:column;justify-content:space-between}
+.mk-ln{display:flex;flex-direction:row;direction:rtl;align-items:baseline;justify-content:space-between;
+  white-space:nowrap;font-size:20px;line-height:1;letter-spacing:0}
+.mk-ln>span{display:inline-block;white-space:nowrap}
+.mk-c{justify-content:center}
+.mk-c>span{margin:0 .04em}
+.mk-hd{display:flex;align-items:center;justify-content:center;min-height:26px;padding:2px 10px;margin:0 auto 2px;
+  width:74%;border-radius:10px;background:linear-gradient(#f6ecd2,#efe0bd);border:1px solid #dcc79a;
+  box-shadow:0 1px 0 #fff inset}
+.mk-hd b{font-family:"MkAmiri",serif;font-weight:700;color:#5b4a1e;letter-spacing:0;line-height:1.5}
+.mk-bsml{display:flex;justify-content:center;align-items:center;line-height:1.2;color:#1c1a14;font-family:"QPC1BSML",serif}
+.mk-bsml>span{display:inline-block;white-space:nowrap;letter-spacing:0}
+.mk-num{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:"MkAmiri",serif;font-size:15px;color:#6b5a2c}
+.mk-p1 .mk-lines{top:64px;bottom:64px}
+.mk-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:#9b8b5f}
+
+/* ---- special faces ---- */
+.mk-cover,.mk-endpaper,.mk-toc,.mk-end{position:relative;width:460px;height:690px;box-sizing:border-box;overflow:hidden;
+  background:linear-gradient(160deg,#14513f,#0c3529);color:#f3e6bd;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;text-align:center;padding:34px;border:1px solid #0a2a20}
+.mk-cover h1{font-family:"MkAmiri",serif;font-size:30px;margin:6px 0;color:#ffe9ae}
+.mk-cover p{margin:2px;font-size:14px;opacity:.9}
+.mk-orn{font-size:26px;color:#e6c877;opacity:.9}
+.mk-endpaper{background:linear-gradient(160deg,#124a3a,#0b2f25)}
+.mk-end{font-family:"MkAmiri",serif;font-size:26px;line-height:2}
+.mk-toc{background:linear-gradient(#fdfaf0,#f7f0dd);color:#1c1a14;justify-content:flex-start;padding-top:26px}
+.mk-toc h2{font-family:"MkAmiri",serif;font-size:22px;color:#2c5a48;margin:6px 0 14px}
+.mk-toc button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font:inherit;font-size:15px;font-weight:700;padding:11px 14px;margin:5px 0;border-radius:12px;cursor:pointer;
+  background:#f2e9d3;color:#1f4a3b;border:1px solid #ddcda6}
+.mk-toc button small{font-weight:600;opacity:.7;font-size:12px}
+
+/* ---- control bar ---- */
+.mk-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px 14px;
+  background:linear-gradient(#0d231c,#0a1a15);border-top:1px solid rgba(255,255,255,.06)}
+.mk-bar button,.mk-bar select{font:inherit;font-size:14px;font-weight:800;padding:9px 13px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#e9f3ee;cursor:pointer;min-height:40px}
+.mk-bar button:disabled{opacity:.4;cursor:default}
+.mk-bar select{max-width:38%;background:#12312a;color:#e9f3ee}
+.mk-pn{font-size:13.5px;font-weight:800;color:#cfe6da;min-width:96px;text-align:center}

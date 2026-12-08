@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دار الريان لتحفيظ القرآن</title>
+<meta name="description" content="تطبيق تحفيظ القرآن للأطفال: الفاتحة وجزء تبارك وجزء قد سمع وجزء عم، تلاوة آية بآية مع تلوين الكلمات.">
+<meta name="theme-color" content="#0d6b4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="دار الريان">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دار الريان لتحفيظ القرآن">
+<meta property="og:title" content="دار الريان لتحفيظ القرآن">
+<meta property="og:description" content="حفظ القرآن للأطفال: ٥٨ سورة بصوت ٣ قراء، تكرار الآية، اختبارات، وقصص. يشتغل من غير إنترنت.">
+<meta property="og:url" content="https://daralrayan.surge.sh/">
+<meta property="og:image" content="https://daralrayan.surge.sh/og-cover-v3.jpg?v=24">
+<meta property="og:image:secure_url" content="https://daralrayan.surge.sh/og-cover-v3.jpg?v=24">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="طفل يقرأ القرآن - دار الريان لتحفيظ القرآن">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دار الريان لتحفيظ القرآن">
+<meta name="twitter:description" content="حفظ القرآن للأطفال: ٥٨ سورة بصوت ٣ قراء، تكرار الآية، اختبارات، وقصص. يشتغل من غير إنترنت.">
+<meta name="twitter:image" content="https://daralrayan.surge.sh/og-cover-v3.jpg?v=24">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="stories.css?v=20">
+<script src="theme.js?v=20"></script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen is-on" id="screen-home">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 3l5.5 11.4L42 16.2l-9 8.8 2.1 12.4L24 31.5 12.9 37.4 15 25 6 16.2l12.5-1.8z" fill="#f7d47a"/></svg>
+        </div>
+        <div>
+          <h1>دار الريان لتحفيظ القرآن</h1>
+          <p class="tagline">حَفِّظ وَلَدَك كِتابَ الله بِالحُبّ</p>
+        </div>
+      </div>
+      <div class="star-pill" id="home-stars" title="نجومك">
+        <span aria-hidden="true">⭐</span><b id="stars-count">0</b>
+      </div>
+    </header>
+
+    <div class="hero">
+      <img src="art/kid.png?v=20" alt="طفل يقرأ في مصحف مفتوح" class="hero-art" width="884" height="900">
+      <button class="btn-continue" id="btn-continue" hidden>
+        <span aria-hidden="true">▶</span> <span id="continue-label">كمّل من حيث وقفت</span>
+      </button>
+      <button class="btn-install" id="btn-install" hidden>
+        <span aria-hidden="true">📲</span> ثبّت التطبيق على الشاشة
+      </button>
+    </div>
+
+    <button class="stories-card hifz-card" id="btn-hifz">
+      <span class="sc-emoji" aria-hidden="true">📖</span>
+      <span class="sc-txt"><b>تحفيظ</b><span>اسمع الآية وردّدها، والتكرار على كيفك</span></span>
+      <span class="sc-go" aria-hidden="true">‹</span>
+    </button>
+
+    <button class="stories-card mushaf-card" id="btn-mushaf">
+      <span class="sc-emoji" aria-hidden="true">🕌</span>
+      <span class="sc-txt"><b>اقرأ في المصحف</b><span>الأجزاء الأربعة بشكل المصحف الحقيقي</span></span>
+      <span class="sc-go" aria-hidden="true">‹</span>
+    </button>
+
+    <button class="stories-card" id="btn-stories">
+      <span class="sc-emoji" aria-hidden="true">📖</span>
+      <span class="sc-txt"><b>قصص القرآن</b><span>قصص مصورة من السور اللي بنحفظها</span></span>
+      <span class="sc-go" aria-hidden="true">‹</span>
+    </button>
+
+    <button class="stories-card test-card" id="btn-test">
+      <span class="sc-emoji" aria-hidden="true">🏆</span>
+      <span class="sc-txt"><b>الاختبارات</b><span>اختبر نفسك: أكمل الآية · رتّب الكلمات · اسمع واختار</span></span>
+      <span class="sc-go" aria-hidden="true">‹</span>
+    </button>
+
+    <h2 class="section-title">اختَر القِسم</h2>
+    <div class="juz-grid" id="juz-grid"></div>
+
+    <div class="quick-row three">
+      <button class="quick" data-go="stars"><span aria-hidden="true">🌟</span><span>نجومي</span></button>
+      <button class="quick" data-go="sources"><span aria-hidden="true">📖</span><span>المصادر</span></button>
+      <button class="quick" id="btn-app-settings" data-go="settings"><span aria-hidden="true">⚙️</span><span>الإعدادات</span></button>
+    </div>
+    <p class="foot-note">بدون إعلانات · يعمل بدون إنترنت بعد أول فتح</p>
+  </section>
+
+  <section class="screen" id="screen-stories">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2>قصص القرآن</h2>
+      <span class="sub-count"></span>
+    </header>
+    <div id="stories-root" class="stories-root"></div>
+  </section>
+
+  <section class="screen" id="screen-mushaf">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2 id="mushaf-title">المصحف</h2>
+      <span class="sub-count" id="mushaf-page"></span>
+    </header>
+    <div id="mushaf-root" class="mushaf-root"></div>
+  </section>
+
+  <!-- ============ SURAH LIST ============ -->
+  <section class="screen" id="screen-list">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2 id="list-title">جزء عمّ</h2>
+      <span class="sub-count" id="list-count"></span>
+    </header>
+    <div class="surah-list" id="surah-list"></div>
+  </section>
+
+  <!-- ============ PLAYER ============ -->
+  <section class="screen" id="screen-play">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <div class="player-title">
+        <h2 id="play-title">سورة النبأ</h2>
+        <span id="play-sub">آية ١ من ٤٠</span>
+      </div>
+      <button class="btn-icon" id="btn-settings" aria-label="القارئ">🎙️</button>
+    </header>
+
+    <div class="play-sticky" id="play-sticky">
+    <div class="modes" role="tablist">
+      <button class="mode is-on" data-mode="listen" role="tab">استماع</button>
+      <button class="mode" data-mode="hifz" role="tab">تحفيظ</button>
+      <button class="mode" data-mode="test" role="tab">اختبار</button>
+      <button class="mode" data-mode="games" role="tab">أنشطة</button>
+    </div>
+
+    <div class="player-dock" id="player-dock">
+      <div class="progress-ayah"><span id="ayah-bar"></span></div>
+      <div class="dock-row">
+        <button class="ctl" id="btn-prev" aria-label="الآية السابقة">⏮</button>
+        <button class="ctl play" id="btn-play" aria-label="تشغيل">▶</button>
+        <button class="ctl" id="btn-next" aria-label="الآية التالية">⏭</button>
+      </div>
+      <div class="dock-row2">
+        <span class="repeat-label">تكرار</span>
+        <div class="repeat-opts" id="repeat-opts" aria-label="تكرار الآية">
+          <button data-rep="1" class="on" aria-label="تكرار مرة">×١</button>
+          <button data-rep="2" aria-label="تكرار مرتين">×٢</button>
+          <button data-rep="3" aria-label="تكرار ٣ مرات">×٣</button>
+          <button data-rep="5" aria-label="تكرار ٥ مرات">×٥</button>
+          <button data-rep="10" aria-label="تكرار ١٠ مرات">×١٠</button>
+        </div>
+        <div class="font-opts">
+          <button id="font-minus" aria-label="تصغير الخط">أ−</button>
+          <button id="font-plus" aria-label="تكبير الخط">أ+</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="ayat-wrap" id="ayat-wrap">
+      <div class="bismillah" id="bismillah" hidden>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="ayat" id="ayat"></div>
+      <div class="test-cover" id="test-cover" hidden>
+        <div class="test-emoji" aria-hidden="true">🙈</div>
+        <p>اقرأ الآية من ذاكرتك</p>
+        <button class="btn-ghost" id="btn-reveal">أظهر الآية</button>
+      </div>
+    </div>
+
+
+    <div class="game-panel test-panel" id="test-panel" hidden>
+      <div class="game-head"><span id="test-title">اختبار الحفظ: كمّل الآية</span><span class="game-stars" id="test-stars">⭐ ٠</span></div>
+      <div class="game-body" id="test-body"></div>
+      <div class="game-feed" id="test-feed"></div>
+      <div class="game-actions">
+        <button class="btn-ghost" id="test-listen">🔊 اسمع الآية</button>
+        <button class="btn-ghost" id="test-reveal">شوف الآية كاملة</button>
+        <button class="btn-ghost" id="test-next">آية تانية</button>
+      </div>
+    </div>
+
+    <div class="game-panel" id="game-panel" hidden>
+      <div class="game-tabs" id="game-tabs">
+        <button data-g="fill" class="on">أكمل الآية</button>
+        <button data-g="order">رتّب الكلمات</button>
+        <button data-g="listen">اسمع واختار</button>
+        <button data-g="next">الآية اللي بعدها</button>
+      </div>
+      <div class="game-head"><span id="game-title">اختر الكلمة الناقصة</span><span class="game-stars" id="game-stars">⭐ ٠</span></div>
+      <div class="game-body" id="game-body"></div>
+      <div class="game-feed" id="game-feed"></div>
+      <div class="game-actions">
+        <button class="btn-ghost" id="game-listen">🔊 اسمع الآية</button>
+        <button class="btn-ghost" id="game-next">نشاط جديد</button>
+      </div>
+    </div>
+
+    <div class="surah-progress">
+      <div class="sp-bar"><span id="sp-bar"></span></div>
+      <span id="sp-text">٠ / ٤٠</span>
+    </div>
+  </section>
+
+  <!-- ============ STARS ============ -->
+  <section class="screen" id="screen-stars">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2>نجومي</h2>
+      <span class="sub-count" id="stars-total"></span>
+    </header>
+    <div class="stars-hero">
+      <div class="big-star" aria-hidden="true">⭐</div>
+      <p><b id="stars-big">0</b> نجمة جمعتها</p>
+      <p class="muted" id="surah-done-text">٠ سورة أتممتها</p>
+    </div>
+    <h3 class="section-title">ملصقاتي</h3>
+    <div class="stickers" id="stickers"></div>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section class="screen" id="screen-sources">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2>المصادر</h2>
+      <span class="sub-count"></span>
+    </header>
+    <div class="src">
+      <h3>نص القرآن</h3>
+      <p>النص العثماني المُشكَّل من نسخة <b>مجمع الملك فهد لطباعة المصحف الشريف</b> (مصحف المدينة النبوية)، عبر واجهة Quran.com، وقُوبل حرفًا بحرف مع نص <b>تنزيل</b> (Tanzil) العثماني.</p>
+      <h3>التلاوات</h3>
+      <ul id="reciter-list"></ul>
+      <h3>توقيتات الكلمات</h3>
+      <p>مأخوذة من بيانات Quran.com لنفس التلاوة، ومقصوصة من الملف الأصلي نفسه، فالتلوين مطابق للصوت.</p>
+      <h3>الخصوصية</h3>
+      <p>لا حسابات، لا إعلانات، لا تتبُّع. كل التقدّم محفوظ على جهازك فقط.</p>
+      <button class="btn-ghost danger" id="btn-reset">مسح التقدّم (لولي الأمر)</button>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="screen" id="screen-settings">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2>الإعدادات</h2>
+      <span class="sub-count"></span>
+    </header>
+    <div id="settings-root"></div>
+  </section>
+
+  <!-- ============ CELEBRATION ============ -->
+  <div class="celebrate" id="celebrate" hidden>
+    <div class="cel-card">
+      <div class="cel-emoji" id="cel-emoji">🎉</div>
+      <h2 id="cel-title">أحسنت!</h2>
+      <p id="cel-text">أتممت سورة النبأ</p>
+      <div class="cel-stars" id="cel-stars">⭐</div>
+      <button class="btn-primary" id="cel-next">السورة التالية</button>
+      <button class="btn-ghost" id="cel-again">أعد السورة</button>
+    </div>
+  </div>
+
+  <!-- reciter sheet -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-card">
+      <h3>اختَر القارئ</h3>
+      <div id="reciter-opts"></div>
+      <div class="off-audio">
+        <h3>الصوت من غير إنترنت</h3>
+        <p class="off-status" id="off-status">…</p>
+        <button class="btn-ghost" id="off-dl">نزّل صوت السورة</button>
+        <div class="off-bar" id="off-bar" hidden><span id="off-fill"></span></div>
+        <p class="off-hint">نزّل صوت السورة مرة واحدة وهتشتغل من غير نت. الأفضل تعمله وانت على واي فاي.</p>
+        <button class="btn-ghost" id="off-clear">امسح الصوت المتخزّن</button>
+      </div>
+      <button class="btn-ghost" id="sheet-close">إغلاق</button>
+    </div>
+  </div>
+
+  <audio id="audio" preload="auto"></audio>
+  <audio id="sfx-applause" src="sfx/applause.mp3" preload="auto"></audio>
+  <div id="balloons" aria-hidden="true"></div>
+  <div id="mushaf-box" hidden></div>
+  <button id="mushaf-close" hidden aria-label="إغلاق المصحف">✕</button>
+</div>
+<script src="mushaf/mushaf.js?v=20"></script>
+  <script src="stories.js?v=20"></script>
+  <script src="app.js?v=22"></script>
+</body>
+</html>
